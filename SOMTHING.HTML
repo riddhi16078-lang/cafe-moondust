@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌙 Café Moondust</title>
+<style>
+body {
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #1b1b1b, #2f1f1b);
+  color:#f5f0e6;
+}
+.container{
+  max-width: 1000px; margin:auto; padding:20px;
+}
+h1,h2{text-align:center;}
+p.subtitle{text-align:center;font-style:italic;margin-bottom:30px;}
+.section{display:none; margin-top:20px;}
+.section.active{display:block; animation:fadeIn 0.5s;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.item{
+  display:flex; align-items:center; justify-content:space-between;
+  background:#3a2c21; padding:15px; border-radius:15px; margin:10px 0;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.item:hover{transform: translateY(-3px); box-shadow:0 5px 20px rgba(0,0,0,0.5);}
+.item img{width:80px;height:80px; border-radius:10px; margin-right:15px; object-fit:cover;}
+.item-details{flex:1; padding-right:10px;}
+.item-details b{font-size:18px;}
+.item-details small{display:block; font-style:italic; color:#d6b89c; margin-top:5px;}
+button{
+  background:#b5835a;color:white;border:none;padding:7px 12px;border-radius:8px;cursor:pointer;transition:0.3s;
+}
+button:hover{background:#a3724a;}
+select,input[type=number]{margin-right:8px;padding:5px;border-radius:6px;border:none;}
+#notif{
+  position: fixed; top: 20px; right: 20px;
+  background: #b5835a; color: white; padding: 12px 20px;
+  border-radius: 10px; display:none; font-weight:bold;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  z-index: 999;
+  animation: pop 0.5s ease-out;
+}
+@keyframes pop{0%{transform: scale(0.5); opacity:0;}70%{transform: scale(1.1);opacity:1;}100%{transform:scale(1);opacity:1;}}
+</style>
+</head>
+<body>
+<div id="notif"></div>
+<div class="container">
+
+<!-- LOGIN PAGE -->
+<div id="login" class="section active">
+<h1>🌙 Café Moondust</h1>
+<p class="subtitle">Soft lights. Warm mugs. Cozy hearts ✨☕</p>
+<input type="text" id="username" placeholder="Enter your name ✨" style="width:100%;padding:10px;border-radius:10px;border:none;"><br><br>
+<button onclick="login()">Enter Café</button>
+</div>
+
+<!-- MENU PAGE -->
+<div id="menu" class="section">
+<h1>☕ Menu</h1>
+<p class="subtitle">Drinks and sweets to warm your heart 🌸</p>
+
+<h2>Drinks ☕</h2>
+<div class="item">
+<img src="https://images.unsplash.com/photo-1590080873644-3786e8f9b3f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=200" alt="Latte">
+<div class="item-details"><b>Latte</b><small>Creamy hug in a mug 🌸</small>Price: Small ₹120, Medium ₹150, Large ₹180</div>
+<div><select class="size"><option>Small</option><option>Medium</option><option>Large</option></select><input type="number" class="qty" value="1" min="1"><button onclick="addToCart('Latte',[120,150,180])">Add</button></div>
+</div>
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1600960343816-d67d2121f74e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=200" alt="Cappuccino">
+<div class="item-details"><b>Cappuccino</b><small>Foam kisses for sleepy mornings ☁️</small>Price: Small ₹140, Medium ₹180, Large ₹210</div>
+<div><select class="size"><option>Small</option><option>Medium</option><option>Large</option></select><input type="number" class="qty" value="1" min="1"><button onclick="addToCart('Cappuccino',[140,180,210])">Add</button></div>
+</div>
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1577985049182-5fae4f0b1698?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=200" alt="Mocha">
+<div class="item-details"><b>Mocha</b><small>Chocolatey whispers of warmth 🍫</small>Price: Small ₹130, Medium ₹160, Large ₹190</div>
+<div><select class="size"><option>Small</option><option>Medium</option><option>Large</option></select><input type="number" class="qty" value="1" min="1"><button onclick="addToCart('Mocha',[130,160,190])">Add</button></div>
+</div>
+
+<h2>Sweets 🍰</h2>
+<div class="item">
+<img src="https://images.unsplash.com/photo-1601924582973-cb6e82a5d445?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=200" alt="Chocolate Croissant">
+<div class="item-details"><b>Chocolate Croissant</b><small>Flaky layers of happiness 🥐</small>Price: ₹120</div>
+<div><input type="number" class="qty" value="1" min="1"><button onclick="addToCart('Chocolate Croissant',[120])">Add</button></div>
+</div>
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1585238342028-27675a3088fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=200" alt="Blueberry Muffin">
+<div class="item-details"><b>Blueberry Muffin</b><small>Berry sweet dreams 🫐</small>Price: ₹130</div>
+<div><input type="number" class="qty" value="1" min="1"><button onclick="addToCart('Blueberry Muffin',[130])">Add</button></div>
+</div>
+
+<div style="text-align:center;"><button onclick="showCart()">Go to Checkout 🛒</button></div>
+</div>
+
+<!-- CART / CHECKOUT PAGE -->
+<div id="checkout" class="section">
+<h1>🛒 Your Cart</h1>
+<div id="cart-items"></div>
+<h3>Total: ₹<span id="total">0</span></h3>
+<label>Any special requests? 💌</label><br>
+<textarea id="special" placeholder="Type your request here…"></textarea><br>
+<button onclick="placeOrder()">Place Order 🌙</button>
+<button onclick="backToMenu()">Back to Menu</button>
+</div>
+
+<!-- THANK YOU PAGE -->
+<div id="thankyou" class="section">
+<h1>💖 Thank You, <span id="user-name"></span>!</h1>
+<div id="receipt-items"></div>
+<h3>Total: ₹<span id="receipt-total"></span></h3>
+<p style="font-style:italic;">Visit again, your mug of warmth awaits 🌙☕</p>
+<button onclick="restart()">Back to Menu</button>
+</div>
+
+<script>
+let cart=[]; let username="";
+
+function showNotification(msg){
+  const notif=document.getElementById('notif');
+  notif.innerText=msg;
+  notif.style.display='block';
+  setTimeout(()=>{notif.style.display='none';},2000);
+}
+
+function login(){
+  const nameInput = document.getElementById('username').value.trim();
+  if(!nameInput){ alert("Enter your name! ✨"); return; }
+  username = nameInput;
+  document.getElementById('user-name').innerText=username;
+  switchTab('menu');
+}
+
+function addToCart(name, prices){
+  const itemDiv = event.target.parentElement.parentElement;
+  const sizeSelect = itemDiv.querySelector('select.size');
+  const qtyInput = itemDiv.querySelector('input.qty');
+  let size = sizeSelect ? sizeSelect.value:'One Size';
+  let qty = parseInt(qtyInput.value);
+  let price = sizeSelect ? prices[['Small','Medium','Large'].indexOf(size)] : prices[0];
+  cart.push({name,size,qty,price});
+  showNotification(`${name} (${size}) x${qty} added! ✨`);
+}
+
+function showCart(){
+  const cartItems=document.getElementById('cart-items');
+  cartItems.innerHTML='';
+  let total=0;
+  cart.forEach(c=>{
+    let sub=c.price*c.qty;
+    total+=sub;
+    cartItems.innerHTML+=`<div>${c.name} (${c.size}) x${c.qty} - ₹${sub}</div>`;
+  });
+  document.getElementById('total').innerText=total;
+  switchTab('checkout');
+}
+
+function placeOrder(){
+  const special=document.getElementById('special').value.trim();
+  const receiptItems=document.getElementById('receipt-items');
+  receiptItems.innerHTML='';
+  let total=0;
+  cart.forEach(c=>{
+    let sub=c.price*c.qty;
+    total+=sub;
+    receiptItems.innerHTML+=`<div>${c.name} (${c.size}) x${c.qty} - ₹${sub}</div>`;
+  });
+  document.getElementById('receipt-total').innerText=total;
+  if(special){ receiptItems.innerHTML+=`<div>Special request: ${special}</div>`;}
+  showNotification('Order placed! ✨');
+  cart=[];
+  switchTab('thankyou');
+}
+
+function backToMenu(){ switchTab('menu'); }
+
+function restart(){ switchTab('menu'); document.getElementById('special').value=''; }
+
+function switchTab(tab){ 
+  ['login','menu','checkout','thankyou'].forEach(t=>document.getElementById(t).classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+}
+</script>
+</div>
+</body>
+</html>
